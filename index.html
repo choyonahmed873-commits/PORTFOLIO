@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talha Bin Nur — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121212;
+    --bg-soft: #181818;
+    --paper: #F5F2EC;
+    --ink: #F5F2EC;
+    --ink-dim: #A8A39A;
+    --accent: #C0392B;
+    --accent-bright: #E94F37;
+    --line: #2A2A2A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(18,18,18,0.92), transparent);
+    font-family:'Oswald',sans-serif;
+  }
+  nav .logo{font-weight:700;font-size:15px;letter-spacing:0.12em;}
+  nav .logo span{color:var(--accent-bright);}
+  nav ul{display:flex;gap:32px;list-style:none;}
+  nav ul li a{font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);transition:color .25s;}
+  nav ul li a:hover{color:var(--ink);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding:0 6vw;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-size:13px;letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--accent-bright);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .hero-eyebrow::before{content:'';width:38px;height:1px;background:var(--accent-bright);display:inline-block;}
+
+  .hero-title{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(58px, 13vw, 168px);
+    line-height:0.86;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+  }
+  .hero-title .stroke{
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--ink-dim);
+  }
+  .hero-sub{
+    margin-top:34px;
+    max-width:560px;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-dim);
+    font-weight:400;
+  }
+  .hero-sub strong{color:var(--ink);font-weight:600;}
+
+  .hero-meta{
+    margin-top:48px;
+    display:flex;
+    gap:46px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'Oswald',sans-serif;}
+  .hero-meta .num{font-size:30px;font-weight:600;color:var(--ink);}
+  .hero-meta .label{font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px;}
+
+  .scroll-cue{
+    position:absolute;bottom:38px;right:6vw;
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.2em;
+    color:var(--ink-dim);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue .bar{width:1px;height:34px;background:var(--ink-dim);position:relative;overflow:hidden;}
+  .scroll-cue .bar::after{content:'';position:absolute;top:0;left:0;width:100%;height:40%;background:var(--accent-bright);animation:scrollmove 1.8s ease-in-out infinite;}
+  @keyframes scrollmove{0%{top:-40%;}100%{top:100%;}}
+
+  /* ---------- SECTION LABELS ---------- */
+  .section-head{
+    padding:90px 6vw 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .section-head h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(36px,6vw,64px);
+    text-transform:uppercase;
+    line-height:1;
+  }
+  .section-head h2 em{font-style:normal;color:var(--accent-bright);}
+  .section-num{
+    font-family:'Oswald',sans-serif;
+    font-size:13px;letter-spacing:0.2em;color:var(--ink-dim);text-transform:uppercase;
+  }
+  .section-desc{
+    max-width:420px;font-size:14.5px;color:var(--ink-dim);line-height:1.6;
+  }
+
+  /* ---------- WORK CASE STUDIES ---------- */
+  .work{padding:0 6vw 40px;}
+  .case{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+    padding:0 6vw 110px;
+  }
+  .case.reverse{direction:rtl;}
+  .case.reverse > *{direction:ltr;}
+  .case-media{
+    border-radius:3px;overflow:hidden;
+    background:var(--bg-soft);
+  }
+  .case-media img{width:100%;display:block;transition:transform 0.5s ease;}
+  .case-media:hover img{transform:scale(1.03);}
+  .case-info .piece-tag.static{
+    position:static;display:inline-block;margin-bottom:22px;
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+    background:rgba(233,79,55,0.12);color:var(--accent-bright);
+    padding:7px 14px;border:1px solid rgba(233,79,55,0.3);
+  }
+  .case-info h3{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(28px,3.6vw,42px);
+    text-transform:uppercase;
+    line-height:1.05;
+    margin-bottom:18px;
+  }
+  .case-info p{
+    font-size:15.5px;line-height:1.7;color:var(--ink-dim);
+    max-width:420px;margin-bottom:30px;
+  }
+  .case-meta{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .case-meta li{
+    font-size:13.5px;color:var(--ink);
+    padding-top:10px;border-top:1px solid var(--line);
+    display:flex;gap:14px;
+  }
+  .case-meta li span{
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--ink-dim);min-width:64px;
+  }
+  .more-soon{
+    padding:0 6vw 100px;
+    text-align:center;
+  }
+  .more-soon span{
+    display:inline-block;
+    font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-dim);
+    border:1px dashed var(--line);
+    padding:18px 40px;
+    border-radius:2px;
+  }
+
+  @media (max-width: 880px){
+    .case, .case.reverse{grid-template-columns:1fr;direction:ltr;gap:28px;}
+  }
+
+  /* ---------- ABOUT / SKILLS ---------- */
+  .about{
+    padding:90px 6vw 110px;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:70px;
+  }
+  .about-text p{
+    font-size:clamp(22px,3vw,32px);
+    line-height:1.4;
+    font-weight:400;
+    color:var(--ink);
+  }
+  .about-text p strong{color:var(--accent-bright);font-weight:600;}
+  .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .about-block h3{
+    font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:16px;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .about-block ul{list-style:none;}
+  .about-block li{
+    font-size:14.5px;padding:8px 0;color:var(--ink);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    padding:100px 6vw 50px;
+    border-top:1px solid var(--line);
+  }
+  .contact h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(40px,8vw,96px);
+    text-transform:uppercase;
+    line-height:1;
+    max-width:900px;
+  }
+  .contact h2 a{
+    color:var(--ink);
+    border-bottom:3px solid var(--accent-bright);
+    transition:color .3s;
+  }
+  .contact h2 a:hover{color:var(--accent-bright);}
+  .contact-row{
+    margin-top:50px;
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;
+  }
+  .contact-links{display:flex;gap:34px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    padding-bottom:4px;border-bottom:1px solid transparent;
+    transition:color .25s, border-color .25s;
+  }
+  .contact-links a:hover{color:var(--ink);border-color:var(--ink-dim);}
+  footer{
+    padding:30px 6vw 36px;
+    display:flex;justify-content:space-between;
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--ink-dim);
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width: 880px){
+    nav ul{display:none;}
+    .about{grid-template-columns:1fr;gap:40px;}
+    .about-cols{grid-template-columns:1fr 1fr;}
+    .hero-meta{gap:30px;}
+  }
+  @media (max-width:520px){
+    .about-cols{grid-template-columns:1fr;}
+    .hero-title{font-size:clamp(46px,16vw,80px);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<nav>
+  <div class="logo">TALHA<span>.</span>BN</div>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Graphic Designer — Dhaka, Bangladesh</div>
+  <h1 class="hero-title">TALHA<br><span class="stroke">BIN NUR</span></h1>
+  <p class="hero-sub">I design <strong>bold, high-contrast visuals</strong> for brands, food promotions, and social media — composite-driven ad campaigns built mainly in Photoshop and Canva. Currently designing for <strong>Let's Know The World</strong>.</p>
+  <div class="hero-meta">
+    <div><div class="num">2+</div><div class="label">Yrs Designing</div></div>
+    <div><div class="num">Photoshop</div><div class="label">Core Tool</div></div>
+    <div><div class="num">Canva</div><div class="label">Secondary Tool</div></div>
+  </div>
+  <div class="scroll-cue"><span class="bar"></span>Scroll</div>
+</section>
+
+<!-- WORK SECTION -->
+<section id="work">
+  
+  <!-- 🌟 SECTION 1: COMMERCIAL & PROMO ART -->
+  <div class="section-head reveal">
+    <div>
+      <div class="section-num">001 — Commercial Work</div>
+      <h2>Featured <em>Promos</em></h2>
+    </div>
+    <p class="section-desc">Brand and food promotion campaigns — built in Photoshop and Canva, focusing on composite design and typography.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="pirelli_2.jpg" alt="Pirelli tyre advertisement design, version one">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Brand / Automotive</span>
+      <h3>Pirelli — Performance Tyres</h3>
+      <p>A sponsor-strip campaign ad built around a single hero tyre composite, stacked oversized wordmarks, and a tight automotive sponsor row for credibility.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Brand / Product Ad</li>
+        <li><span>Focus</span>Composite + Typography</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="pirelli_1.jpg" alt="Pirelli tyre advertisement design, version two">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Brand / Automotive</span>
+      <h3>Pirelli — Campaign Variant</h3>
+      <p>A second pass on the same brief, swapping the sponsor row for a cleaner contact call-to-action — exploring layout variations.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Brand / Product Ad</li>
+        <li><span>Focus</span>Layout Variation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="burger.jpg" alt="Burger combo food promotion poster design">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Food / Promotion</span>
+      <h3>Burger Combo Promo</h3>
+      <p>A bold, high-energy combo deal poster using oversized distressed type and a sunburst backdrop to push the offer front and center.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop / Canva</li>
+        <li><span>Type</span>Food Promotion Poster</li>
+        <li><span>Focus</span>Typography + Offer Layout</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="chicken_bowl.jpg" alt="Chicken rice bowl special food poster design">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Food / Promotion</span>
+      <h3>Chicken Rice Bowl Special</h3>
+      <p>A warm, appetite-driven poster built around a top-down product shot, hand-lettered script, and stacked condensed type wrapping the plate.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop / Canva</li>
+        <li><span>Type</span>Food Promotion Poster</li>
+        <li><span>Focus</span>Product Layout</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- 🌟 SECTION 2: AI ART & CONCEPTS -->
+  <div class="section-head reveal" style="padding-top: 40px;">
+    <div>
+      <div class="section-num">002 — Personal Concepts</div>
+      <h2>AI Art &amp; <em>Concepts</em></h2>
+    </div>
+    <p class="section-desc">Personal creative projects utilizing AI image generation tools combined with custom post-processing and text layouts.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="Mercedes-Benz-AI-Art.jpg" alt="Mercedes Benz Mansory Grand Entree AI Concept">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">AI Art / Creative</span>
+      <h3>Mercedes-Benz — Grand Entrée</h3>
+      <p>A dark, atmospheric automotive concept featuring a customized Mansory G-Wagon under heavy, dramatic storm clouds with high-contrast lighting.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>AI Generation + Photoshop</li>
+        <li><span>Type</span>Concept Poster</li>
+        <li><span>Focus</span>Mood + Lighting Overlay</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="Urban-Strength-Vibes-AI-Art.png" alt="Urban Strength Vibes Nike Concept">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">AI Art / Commercial Concept</span>
+      <h3>Urban Strength — Nike Poster</h3>
+      <p>An intense, cinematic fitness ad mockup featuring dramatic warm rim-lighting, a rugged SUV background, and signature bold typography.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>AI Generation + Typography</li>
+        <li><span>Type</span>Brand Concept Ad</li>
+        <li><span>Focus</span>Composition &amp; Visual Grading</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- 🌟 SECTION 3: MEDIA & NEWS DESIGNS -->
+  <div class="section-head reveal" style="padding-top: 40px;">
+    <div>
+      <div class="section-num">003 — Editorial &amp; Media</div>
+      <h2>Media &amp; <em>News</em></h2>
+    </div>
+    <p class="section-desc">Social media graphics, breaking news banners, and editorial template systems designed for instant visual impact.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="July-Movement-Injured-News.jpg" alt="July Movement Injured News Banner">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">News / Editorial</span>
+      <h3>July Movement Report</h3>
+      <p>A clean, heavy-impact social media reporting tile crafted with a balance of documentary photography and sharp informative typography.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Editorial Banner</li>
+        <li><span>Focus</span>Layout Structure</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="Tawhid-Afridi-Remand-News.jpg" alt="Tawhid Afridi Remand News Title">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">News / Social Media</span>
+      <h3>Breaking News Layout</h3>
+      <p>An info-card system made for high click-through rates and high readability on busy mobile news feeds.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Social Media News Post</li>
+        <li><span>Focus</span>Information Hierarchy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="Hamza-Choudhury-Bangladesh-Poster.jpg" alt="Hamza Choudhury Bangladesh Poster">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Sports / Poster</span>
+      <h3>Hamza Choudhury Feature</h3>
+      <p>A celebratory sports graphics piece highlighting national representation, integrating clean photography with striking background textures.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Sports Creative Poster</li>
+        <li><span>Focus</span>Background Manipulation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="Joker-Folie-a-Deux-Movie-Poster.jpg" alt="Joker Movie Poster Design">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Pop Culture / Poster</span>
+      <h3>Joker: Folie à Deux Concept</h3>
+      <p>A dark cinematic tribute layout experimenting with heavy contrast levels, minimalistic title arrangements, and stylized grain structures.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Movie Poster Mockup</li>
+        <li><span>Focus</span>Atmosphere &amp; Color Tones</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="Fright-Night-Movie-Poster.jpg" alt="Fright Night Movie Poster Design">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Pop Culture / Retro</span>
+      <h3>Fright Night Poster</h3>
+      <p>A modern retro take on classic horror artwork, exploring moody tones and striking title contrasts.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Alternative Movie Poster</li>
+        <li><span>Focus</span>Retro Typography Layout</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="Bangladeshi-Girl-Incident-India.jpg" alt="Bangladeshi Girl Incident India Banner">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">News / Social Graphic</span>
+      <h3>Public Awareness Banner</h3>
+      <p>A fast-turnaround informational banner structure prioritizing bold visual communication under strict templates.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Social Media Tile</li>
+        <li><span>Focus</span>Clean Typography Alignment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="Asim-Munir-Statement-Dark-Bg.jpg" alt="Asim Munir Statement Dark Background Variant">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Editorial / Layout</span>
+      <h3>Statement Card — Dark Mode</h3>
+      <p>An editorial quotation card focusing purely on white typography against a clean dark backdrop for premium professional tracking.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop / Canva</li>
+        <li><span>Type</span>Quote Graphic Card</li>
+        <li><span>Focus</span>Kerning &amp; Paragraph Hierarchy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case reverse">
+    <div class="case-media reveal">
+      <img src="Asim-Munir-Statement-White-Bg.jpg" alt="Asim Munir Statement White Background Variant">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Editorial / Layout</span>
+      <h3>Statement Card — Light Mode</h3>
+      <p>The inverse light variant of the quotation system, fine-tuning visual contrast weights to preserve elegant font profiles on bright displays.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop / Canva</li>
+        <li><span>Type</span>Quote Graphic Card</li>
+        <li><span>Focus</span>Contrast Balancing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-media reveal">
+      <img src="Police-Remand-Dummy-Text.jpg" alt="Police Remand Dummy Text Banner">
+    </div>
+    <div class="case-info reveal">
+      <span class="piece-tag static">Template / System</span>
+      <h3>Editorial Component Test</h3>
+      <p>A sample card structure testing localized typography assets across standard informational formats.</p>
+      <ul class="case-meta">
+        <li><span>Tool</span>Adobe Photoshop</li>
+        <li><span>Type</span>Template Wireframe</li>
+        <li><span>Focus</span>Asset Standardization</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="more-soon reveal">
+    <span>More projects coming soon</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-text reveal">
+    <p>I'm a graphic designer based in Dhaka, currently designing for <strong>Let's Know The World</strong>, and previously <strong>Senior Graphic Designer &amp; Social Media Manager</strong> at BSD Barta — a news portal where I built editorial templates and ran day-to-day visual output.</p>
+  </div>
+  <div class="about-cols reveal">
+    <div class="about-block">
+      <h3>Tools</h3>
+      <ul>
+        <li>Adobe Photoshop</li>
+        <li>Canva</li>
+        <li>MS Word / Excel / PowerPoint</li>
+      </ul>
+    </div>
+    <div class="about-block">
+      <h3>Focus Areas</h3>
+      <ul>
+        <li>Social Media Design</li>
+        <li>Branding &amp; Ad Creatives</li>
+        <li>Food &amp; Promotion Posters</li>
+        <li>AI Concept Design</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2 class="reveal">Let's make<br>your next <a href="mailto:talhabinnur873@gmail.com">visual</a>.</h2>
+  <div class="contact-row reveal">
+    <div class="contact-links">
+      <a href="mailto:talhabinnur873@gmail.com">talhabinnur873@gmail.com</a>
+      <a href="tel:+8801912109049">+880 1912 109049</a>
+      <a href="#work">Back to Work ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Talha Bin Nur</div>
+  <div>Dhaka, Bangladesh</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
